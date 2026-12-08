@@ -1,0 +1,140 @@
+
+.navbar {
+  width: 100%;
+  min-height: 75px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(11, 15, 20, 0.94);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #f59e0b;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo-highlight {
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b8bec8;
+  text-transform: uppercase;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: #f59e0b;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -8px;
+  background: #f59e0b;
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-talk {
+  border: 1px solid #f59e0b;
+  color: #f59e0b;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.nav-talk:hover {
+  background: #f59e0b;
+  color: #111;
+}
+
+.menu-toggle {
+  display: none;
+  color: #f59e0b;
+  background: transparent;
+  border: none;
+}
+
+/* Responsive Navbar */
+
+@media (max-width: 1050px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-talk {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    padding: 30px;
+    background: #111820;
+    border-bottom: 1px solid rgba(245,158,11,0.2);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}

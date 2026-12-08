@@ -1,0 +1,299 @@
+
+.skills-section {
+  width: 100%;
+  padding: 85px 8%;
+  background: #0e131a;
+}
+
+.skills-container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* HEADING */
+
+.skills-heading {
+  margin-bottom: 45px;
+}
+
+.skills-heading span {
+  color: #f59e0b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skills-heading h2 {
+  color: #f5f5f5;
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.skills-heading p {
+  color: #929ba7;
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+/* MAIN GRID */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.skill-bars-area h3,
+.technology-area h3 {
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* SKILL BARS */
+
+.skill-item {
+  margin-bottom: 24px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.skill-info span:first-child {
+  color: #d1d5db;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.skill-info span:last-child {
+  color: #f59e0b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.skill-track {
+  width: 100%;
+  height: 6px;
+  background: #29313b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  width: var(--skill-level);
+
+  background: linear-gradient(
+    90deg,
+    #d97706,
+    #fbbf24
+  );
+
+  border-radius: 20px;
+
+  transform-origin: left;
+  animation: skillGrow 1.3s ease-out both;
+}
+
+@keyframes skillGrow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* TECHNOLOGY GRID */
+
+.technology-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.technology-card {
+  min-height: 95px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: linear-gradient(
+    145deg,
+    #1a222c,
+    #121820
+  );
+
+  border: 1px solid #29323d;
+  border-radius: 9px;
+
+  transition: 0.3s;
+  animation: cardAppear 0.5s ease both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.technology-card:hover {
+  transform: translateY(-5px);
+  border-color: #f59e0b;
+  background: #202a36;
+  box-shadow: 0 8px 20px rgba(245,158,11,0.08);
+}
+
+.technology-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.technology-icon svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.8;
+}
+
+.technology-card span {
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* TECHNOLOGY ACCENTS */
+
+.technology-icon.html {
+  color: #f97316;
+}
+
+.technology-icon.css {
+  color: #38bdf8;
+}
+
+.technology-icon.javascript {
+  color: #facc15;
+}
+
+.technology-icon.react {
+  color: #61dafb;
+}
+
+.technology-icon.node {
+  color: #84cc16;
+}
+
+.technology-icon.express {
+  color: #d1d5db;
+}
+
+.technology-icon.mysql {
+  color: #38bdf8;
+}
+
+.technology-icon.php {
+  color: #a78bfa;
+}
+
+.technology-icon.git {
+  color: #f97316;
+}
+
+.technology-icon.github {
+  color: #e5e7eb;
+}
+
+.technology-icon.tailwind {
+  color: #38bdf8;
+}
+
+.technology-icon.vite {
+  color: #facc15;
+}
+
+/* FOOTER */
+
+.skills-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 45px;
+  padding: 20px;
+
+  border-top: 1px solid #29313b;
+
+  color: #f59e0b;
+}
+
+.skills-footer p {
+  color: #a7afb9;
+  font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+  .skills-grid {
+    gap: 30px;
+  }
+
+  .technology-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .skills-section {
+    padding: 65px 6%;
+  }
+
+  .skills-heading h2 {
+    font-size: 27px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .technology-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .technology-card {
+    min-height: 85px;
+  }
+
+  .skills-footer {
+    text-align: center;
+    align-items: flex-start;
+  }
+
+}
