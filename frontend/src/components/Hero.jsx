@@ -32,6 +32,11 @@ const Instagram = () => (
 
 import profileImage from '../assets/profile.png';
 import './Hero.css';
+import {
+  DIRECT_EMAIL_HREF,
+  WHATSAPP_HREF,
+  WhatsAppIcon
+} from '../utils/contactConfig';
 
 function Hero() {
 
@@ -128,8 +133,22 @@ function Hero() {
               <Instagram />
             </a>
 
-            <a href="mailto:sharmaayan005@gmail.com" aria-label="Email">
+            <a
+              href={DIRECT_EMAIL_HREF}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Email"
+            >
               <Mail />
+            </a>
+
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon size={17} />
             </a>
 
           </div>

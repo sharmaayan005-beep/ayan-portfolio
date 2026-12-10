@@ -29,6 +29,11 @@ const Instagram = () => (
 );
 
 import './Footer.css';
+import {
+  DIRECT_EMAIL_HREF,
+  WHATSAPP_HREF,
+  WhatsAppIcon
+} from '../utils/contactConfig';
 
 function Footer() {
 
@@ -156,6 +161,24 @@ function Footer() {
                   aria-label="Instagram"
                 >
                   <Instagram />
+                </a>
+
+                <a
+                  href={DIRECT_EMAIL_HREF}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Email"
+                >
+                  <Mail />
+                </a>
+
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                >
+                  <WhatsAppIcon size={17} />
                 </a>
 
               </div>

@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const db = require('../config/db');
+const { sendContactEmail } = require('../config/mailer');
 
 const allowedProjectTypes = [
     'Web Development',
@@ -118,6 +119,18 @@ router.post('/', async (req, res) => {
             budget || null,
             cleanMessage
         ]);
+
+        try {
+            await sendContactEmail({
+                name: cleanName,
+                email: cleanEmail,
+                projectType,
+                budget,
+                message: cleanMessage
+            });
+        } catch (mailError) {
+            console.error('Contact email notification failed:', mailError.message);
+        }
 
         return res.status(201).json({
             success: true,

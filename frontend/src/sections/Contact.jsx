@@ -5,8 +5,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Clock,
-  Send
+  Clock
 } from 'lucide-react';
 
 const Github = () => (
@@ -33,6 +32,13 @@ const Instagram = () => (
 );
 
 import './Contact.css';
+import {
+  CONTACT_EMAIL,
+  DIRECT_EMAIL_HREF,
+  WHATSAPP_HREF,
+  WhatsAppIcon,
+  buildWhatsAppMessageUrl
+} from '../utils/contactConfig';
 
 function Contact() {
 
@@ -44,9 +50,6 @@ function Contact() {
     message: ''
   });
 
-  const [status, setStatus] = useState('');
-  const [loading, setLoading] = useState(false);
-
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -56,45 +59,10 @@ function Contact() {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleWhatsAppSend = (e) => {
     e.preventDefault();
-
-    setStatus('');
-    setLoading(true);
-
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/contact`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Unable to send your message.');
-      }
-
-      setStatus('success');
-      
-      setFormData({
-        name: '',
-        email: '',
-        projectType: '',
-        budget: '',
-        message: ''
-      });
-
-    } catch (error) {
-      setStatus('error');
-    } finally {
-      setLoading(false);
-    }
+    const whatsappUrl = buildWhatsAppMessageUrl(formData);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -137,8 +105,24 @@ function Contact() {
                 </div>
                 <div>
                   <span>Email</span>
-                  <a href="mailto:[EMAIL_ADDRESS]">
-                    sharmaayan005@gmail.com
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+              </div>
+
+              <div className="contact-info-item">
+                <div className="contact-info-icon">
+                  <WhatsAppIcon />
+                </div>
+                <div>
+                  <span>WhatsApp</span>
+                  <a
+                    href={WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    +91 8959514285
                   </a>
                 </div>
               </div>
@@ -177,6 +161,20 @@ function Contact() {
 
             </div>
 
+            {/* QUICK REACH-OUT ACTIONS */}
+
+            <div className="contact-quick-actions">
+              <a
+                href={DIRECT_EMAIL_HREF}
+                target="_blank"
+                rel="noreferrer"
+                className="quick-action-btn email-btn"
+              >
+                <Mail size={16} />
+                Email Me Directly
+              </a>
+            </div>
+
             {/* SOCIAL LINKS */}
 
             <div className="contact-socials">
@@ -204,8 +202,8 @@ function Contact() {
                 </a>
 
                 <a
-                  href="https://instagram.com/"
-                  target="https://www.instagram.com/ayan.sharma_005?dmpr=MWZkOHFhdHBoN3F3ZQ=="
+                  href="https://www.instagram.com/ayan.sharma_005?dmpr=MWZkOHFhdHBoN3F3ZQ=="
+                  target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
                 >
@@ -228,7 +226,7 @@ function Contact() {
               Fill out the form below and I'll get back to you.
             </p>
 
-            <form onSubmit={handleSubmit} className="contact-form">
+            <form onSubmit={handleWhatsAppSend} className="contact-form">
 
               <div className="contact-form-row">
 
@@ -327,30 +325,14 @@ function Contact() {
                 ></textarea>
               </div>
 
-              {/* STATUS MESSAGE */}
-
-              {status === 'success' && (
-                <div className="form-status success">
-                  Message sent successfully! Thank you for contacting me.
-                </div>
-              )}
-
-              {status === 'error' && (
-                <div className="form-status error">
-                  Unable to send your message. Please try again.
-                </div>
-              )}
-
               {/* SUBMIT BUTTON */}
 
               <button
                 type="submit"
-                className="contact-submit"
-                disabled={loading}
+                className="contact-whatsapp-submit"
               >
-                {loading ? 'SENDING...' : 'SEND MESSAGE'}
-
-                <Send size={16} />
+                SEND MESSAGE VIA WHATSAPP
+                <WhatsAppIcon size={16} />
               </button>
 
             </form>
