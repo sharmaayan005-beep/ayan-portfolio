@@ -33,7 +33,7 @@ function Projects() {
         'JavaScript'
       ],
       github: '',
-      demo: ''
+      demo: 'https://hotel-management-system-nrrb.onrender.com/'
     },
 
     {
@@ -52,7 +52,7 @@ function Projects() {
         'JavaScript'
       ],
       github: '',
-      demo: ''
+      demo: 'https://dbsis-version-1.onrender.com/'
     },
 
     {
@@ -71,7 +71,7 @@ function Projects() {
         
       ],
       github: '',
-      demo: ''
+      demo: 'https://emp-pimr.netlify.app/'
     },
 
     {
@@ -89,7 +89,7 @@ function Projects() {
         'CSS'
       ],
       github: '',
-      demo: ''
+      demo: 'https://spandan-2k26.netlify.app/'
     }
   ];
 
@@ -147,9 +147,11 @@ function Projects() {
                 </span>
 
                 <a
-                  href="#contact"
+                  href={project.demo || '#contact'}
+                  target={project.demo ? '_blank' : undefined}
+                  rel={project.demo ? 'noreferrer' : undefined}
                   className="project-image-link"
-                  aria-label={`Discuss ${project.title}`}
+                  aria-label={project.demo ? `Open ${project.title}` : `Discuss ${project.title}`}
                 >
                   <ArrowUpRight size={20} />
                 </a>

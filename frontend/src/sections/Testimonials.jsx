@@ -82,23 +82,6 @@ function Testimonials() {
 
         </div>
 
-        {/* GENUINE FEEDBACK PLACEHOLDER */}
-
-        <div className="feedback-note">
-
-          <MessageCircle size={20} />
-
-          <div>
-            <h3>Real Feedback Coming Soon</h3>
-
-            <p>
-              Genuine feedback from teachers, teammates
-              and project collaborators will be featured here.
-            </p>
-          </div>
-
-        </div>
-
       </div>
 
     </section>
